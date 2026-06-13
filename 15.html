@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>រូបមន្តគ្រឹះ និងគន្លឹះដោះស្រាយសមីការត្រីកោណមាត្រ</title>
+    
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['$$', '$$']],
+                processEscapes: true
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/txt/mathjax.js"></script>
+    <script id="MathJax-script-fallback" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+
+    <style>
+        /* ទុកកូដ CSS របស់លោកគ្រូនៅដដែល */
+        @import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&family=Moul&display=swap');
+        
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+        }
+        /* ... កូដ CSS ផ្សេងទៀតរក្សាទុកដដែល ... */    </style>
+<a href="index.html" style="padding: 8px 16px; background: #e2e8f0; color: #333; text-decoration: none; border-radius: 5px; font-family: sans-serif;">
+    ⬅ ថយក្រោយ
+</a>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📐 រូបមន្តគ្រឹះ និងគន្លឹះដោះស្រាយសមីការត្រីកោណមាត្រ</h1>
+
+    <h2>១. សមីការគ្រឹះ និងខួបមុំគុណ \(\sin(ux+v) = \alpha\)</h2>
+    <p>នៅពេលជួបអនុគមន៍ដែលមានមុំគុណ ឬល្បិចប្តូរមុំ ត្រូវបំប្លែង \(\alpha\) ទៅជាមុំស្តង់ដារ រួចទាញរកឫសទូទៅ៖</p>
+    <ul>
+        <li><strong>សមីការ \(\sin\)៖</strong> \(\sin X = \sin \alpha \implies X = \alpha + 2k\pi \quad \text{ឬ} \quad X = \pi - \alpha + 2k\pi \quad (k \in \mathbb{Z})\)</li>
+        <li><strong>សមីការ \(\cos\)៖</strong> \(\cos X = \cos \alpha \implies X = \alpha + 2k\pi \quad \text{ឬ} \quad X = -\alpha + 2k\pi \quad (k \in \mathbb{Z})\)</li>
+        <li><strong>សមីការ \(\tan\)៖</strong> \(\tan X = \tan \alpha \implies X = \alpha + k\pi \quad (k \in \mathbb{Z})\)</li>
+    </ul>
+    <div class="danger-box">
+        <strong>⚠️ អន្ទាក់សិស្ស៖</strong> ត្រូវរំលឹកសិស្សឱ្យបោះតួថេរ \(v\) ទៅអង្គខាងស្តាំឱ្យអស់ រួចទើប<strong>ចែកមេគុណ \(u\) ជាជំហានចុងក្រោយ</strong>។ សិស្សជារឿយៗតែងតែភ្លេចចែកតួខួប \(2k\pi\) នឹងមេគុណ \(u\)។
+    </div>
+
+    <h2>២. ទម្រង់លីនេអ៊ែរ \(a\sin(ux) + b\cos(ux) = c\)</h2>
+    <p>វិធីសាស្ត្រល្អបំផុតគឺ <strong>ចែកអង្គទាំងពីរនឹង \(\sqrt{a^2+b^2}\)</strong> រួចបំប្លែងទៅជាអនុគមន៍រួមតែមួយ៖</p>
+    <p style="text-align: center;">
+        \(\frac{a}{\sqrt{a^2+b^2}}\sin(ux) + \frac{b}{\sqrt{a^2+b^2}}\cos(ux) = \frac{c}{\sqrt{a^2+b^2}}\)
+    </p>
+    <p>នាំឱ្យបានទម្រង់សង្ខេប៖ \(\sin(ux + \varphi) = \frac{c}{\sqrt{a^2+b^2}}\) <br> 
+    <small>*(ដែល \(\cos\varphi = \frac{a}{\sqrt{a^2+b^2}}\) និង \(\sin\varphi = \frac{b}{\sqrt{a^2+b^2}}\))*</small></p>
+    
+    <div class="tip-box">
+        <strong>💡 លក្ខខណ្ឌមានឫស៖</strong> សមីការមានឫសពិត លុះត្រាតែ <strong>\(a^2 + b^2 \ge c^2\)</strong>។ បើសិនជា \(a^2 + b^2 < c^2\) សមីការគ្មានឫសពិតឡើយ (អាចឱ្យសិស្សទាត់ចោលភ្លាមៗដោយមិនបាច់គណនា)។
+    </div>
+
+    <h2>៣. រូបមន្តបំប្លែងពីផលបូក/ផលដក ទៅជាផលគុណ (Sum-to-Product)</h2>
+    <p>ប្រើសម្រាប់ដាក់កន្សោមត្រីកោណមាត្រស្មុគស្មាញជាផលគុណស្មើ \(0\) ដើម្បីទាញរកឫស៖</p>
+    <ul>
+        <li>\(\sin p + \sin q = 2\sin\left(\frac{p+q}{2}\right)\cos\left(\frac{p-q}{2}\right)\)</li>
+        <li>\(\sin p - \sin q = 2\cos\left(\frac{p+q}{2}\right)\sin\left(\frac{p-q}{2}\right)\)</li>
+        <li>\(\cos p + \cos q = 2\cos\left(\frac{p+q}{2}\right)\cos\left(\frac{p-q}{2}\right)\)</li>
+        <li>\(\cos p - \cos q = -2\sin\left(\frac{p+q}{2}\right)\sin\left(\frac{p-q}{2}\right)\)</li>
+    </ul>
+    <div class="tip-box">
+        <strong>💡 ល្បិចផ្គុំតួមុំ៖</strong> ប្រសិនបើមាន ៣ តួ (ឧទាហរណ៍៖ \(\cos 5x + \cos 3x + \cos x = 0\)) ត្រូវណែនាំសិស្សឱ្យ<strong>ផ្គុំតួចុងទាំងពីរ</strong> (មុំធំជាងគេ + មុំតូចជាងគេ) គឺ \((\cos 5x + \cos x)\) មុនគេ ដើម្បីទាញបានតួកណ្តាល \((\cos 3x)\) ជាកត្តារួម។
+    </div>
+
+    <h2>៤. រូបមន្តបញ្ចុះដឺក្រេ និងរូបមន្តអត្តសញ្ញាណសំខាន់ៗ</h2>
+    <p>សម្រាប់ការដោះស្រាយសមីការដឺក្រេខ្ពស់ សិស្សត្រូវចាំរូបមន្តសម្រួលលំដាប់ទាំងនេះ៖</p>
+    <table class="cheat-table">
+        <thead>
+            <tr>
+                <th>ទម្រង់ដើម</th>
+                <th>រូបមន្តបំប្លែងសម្រួលលំដាប់</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>ទ្វេមុំគ្រឹះ</strong></td>
+                <td>\(\sin x\cos x = \frac{1}{2}\sin 2x\)</td>
+            </tr>
+            <tr>
+                <td><strong>បញ្ចុះដឺក្រេទី២</strong></td>
+                <td>\(\sin^2 x = \frac{1-\cos 2x}{2} \quad , \quad \cos^2 x = \frac{1+\cos 2x}{2}\)</td>
+            </tr>
+            <tr>
+                <td><strong>ស្វ័យគុណ៤</strong></td>
+                <td>\(\sin^4 x + \cos^4 x = 1 - \frac{1}{2}\sin^2 2x = \frac{3 + \cos 4x}{4}\)</td>
+            </tr>
+            <tr>
+                <td><strong>ស្វ័យគុណ៦</strong></td>
+                <td>\(\sin^6 x + \cos^6 x = 1 - \frac{3}{4}\sin^2 2x = \frac{5 + 3\cos 4x}{8}\)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>៥. ដែនលក្ខខណ្ឌ និងវិធីសាស្ត្រតម្រងលុបឫស (Root Filtering)</h2>
+    <p>ចំពោះសមីការប្រភាគសនិទាន ឬមានអនុគមន៍ \(\tan x, \cot x\) ត្រូវកំណត់លក្ខខណ្ឌមុនជានិច្ច៖</p>
+    <ul>
+        <li>បើមានភាគបែង \(B(x)\) ត្រូវឱ្យ \(B(x) \neq 0\)</li>
+        <li>បើមាន \(\tan x\) ត្រូវឱ្យ \(x \neq \frac{\pi}{2} + k\pi\)</li>
+        <li>បើមាន \(\cot x\) ត្រូវឱ្យ \(x \neq k\pi\)</li>
+    </ul>
+    <div class="tip-box">
+        <strong>💡 គន្លឹះទាត់ឫសមិនពិត៖</strong> ណែនាំសិស្សឱ្យដៅលក្ខខណ្ឌហាមឃាត់នៅលើ <strong>"រង្វង់ត្រីកោណមាត្រ"</strong> ជាសញ្ញា \((X)\)។ កាលណាដោះស្រាយភាគយកឃើញឫសទូទៅ បើចំណុចណាជាន់លើសញ្ញា \((X)\) ត្រូវទាត់ចោលភ្លាមៗ។ វិធីនេះលឿន មើលឃើញច្បាស់ និងមិនងាយខុសដូចការដោះស្រាយតាមវិសមភាពពិជគណិតឡើយ។
+    </div>
+
+</div>
+
+</body>
+</html>

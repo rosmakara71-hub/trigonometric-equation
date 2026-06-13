@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>កម្រងសំណួរនិងលំហាត់វាស់ស្ទង់សមត្ថភាព</title>
+    
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;700&family=Moul&display=swap');
+        
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+            color: #1e293b;
+        }
+        .exam-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px double #1e3a8a;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .kingdom {
+            font-family: 'Moul', sans-serif;
+            font-size: 16px;
+            margin: 0 0 5px 0;
+            color: #1e3a8a;
+        }
+        .exam-title {
+            font-family: 'Moul', sans-serif;
+            font-size: 18px;
+            color: #b91c1c;
+            margin: 20px 0 5px 0;
+            line-height: 1.6;
+        }
+        .author {
+            font-size: 14px;
+            font-weight: bold;
+            color: #334155;
+            margin-top: 5px;
+        }
+        .student-info-box {
+            background-color: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            border: 1px solid #e2e8f0;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .input-group label {
+            font-weight: bold;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #334155;
+        }
+        .input-group input {
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+        .input-group input:focus {
+            border-color: #1e3a8a;
+        }
+        .sticky-bar {
+            position: sticky;
+            top: 10px;
+            background: #fff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            z-index: 1000;
+            border-left: 6px solid #1e3a8a;
+        }
+        .question-card {
+            display: none;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+        .question-card.active {
+            display: block;
+        }
+        .question-card:hover {
+            border-color: #1e3a8a;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.05);
+        }
+        .question-text {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 18px;
+            color: #0f172a;
+            line-height: 1.8;
+        }
+        .points {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: normal;
+        }
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 10px;
+        }
+        @media (max-width: 650px) {
+            .options-container { grid-template-columns: 1fr; }
+            .student-info-box { grid-template-columns: 1fr; }
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 15px;
+        }
+        .option-label:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+        .option-label input {
+            margin-right: 12px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+        .solution-box {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            border-radius: 6px;
+            font-size: 14.5px;
+            line-height: 1.7;
+            color: #1e293b;
+        }
+        .solution-title {
+            font-weight: bold;
+            color: #16a34a;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        
+        .navigation-box {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            gap: 15px;
+        }
+        .nav-btn {
+            padding: 12px 25px;
+            background: #64748b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .nav-btn:hover {
+            background: #475569;
+        }
+        .nav-btn.next-btn {
+            background: #2563eb;
+        }
+        .nav-btn.next-btn:hover {
+            background: #1d4ed8;
+        }
+        
+        .submit-btn {
+            display: none;
+            width: 100%;
+            padding: 16px;
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(30, 58, 138, 0.15);
+            transition: background 0.3s;
+        }
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+        .result-box {
+            display: none;
+            background: #eff6ff;
+            border: 2px solid #2563eb;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .result-title {
+            font-family: 'Moul', sans-serif;
+            color: #1e3a8a;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        .grade-badge {
+            display: inline-block;
+            font-size: 36px;
+            font-weight: bold;
+            padding: 5px 30px;
+            border-radius: 12px;
+            margin: 15px 0;
+            font-family: sans-serif;
+        }
+        .grade-A { background-color: #d1fae5; color: #065f46; border: 2px solid #34d399; }
+        .grade-B { background-color: #e0f2fe; color: #075985; border: 2px solid #38bdf8; }
+        .grade-C { background-color: #fef9c3; color: #854d0e; border: 2px solid #facc15; }
+        .grade-D { background-color: #ffedd5; color: #9a3412; border: 2px solid #fb923c; }
+        .grade-E { background-color: #f3e8ff; color: #6b21a8; border: 2px solid #c084fc; }
+        .grade-F { background-color: #fee2e2; color: #991b1b; border: 2px solid #f87171; }
+
+        .correct-flash { background: #d1fae5 !important; border-color: #10b981 !important; }
+        .incorrect-flash { background: #fee2e2 !important; border-color: #ef4444 !important; }
+    </style>
+<a href="index.html" style="padding: 8px 16px; background: #e2e8f0; color: #333; text-decoration: none; border-radius: 5px; font-family: sans-serif;">
+    ⬅ ថយក្រោយ
+</a>
+</head>
+<body>
+
+    <div class="exam-container">
+        <div class="header">
+            <div class="kingdom">ព្រះរាជាណាចក្រកម្ពុជា</div>
+            <div class="kingdom" style="font-size: 13px;">ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
+<div class="exam-title">វិញ្ញាសាវាស់ស្ទង់សមត្ថភាពសិស្ស ( <span id="lesson-id"></span> )</div>
+
+            <div class="author">រៀបរៀង និងផ្ទៀងផ្ទាត់ដោយ៖ លោកគ្រូ រស់ មករា</div>
+        </div>
+
+        <div class="student-info-box" id="infoBox">
+            <div class="input-group">
+                <label for="studentName">នាមត្រកូល និងនាមខ្លួនបេក្ខជន *</label>
+                <input type="text" id="studentName" placeholder="តើអ្នកឈ្មោះអ្វី?" required>
+            </div>
+            <div class="input-group">
+                <label for="studentClass">ថ្នាក់/បន្ទប់សិក្សា *</label>
+                <input type="text" id="studentClass" placeholder="តើអ្នករៀនថ្នាក់ណា?" required>
+            </div>
+        </div>
+
+        <div class="sticky-bar">
+            <div style="font-weight: bold; color: #1e3a8a;" id="progressDisplay">លំហាត់ទី ១/--</div>
+            <div style="font-weight: bold; color: #1e3a8a;">ពិន្ទុរួម៖ <span id="totalPointsDisplay">0</span></div>
+        </div>
+
+        <div class="result-box" id="resultBox">
+            <div class="result-title">លទ្ធផលប្រឡង</div>
+
+            <p id="studentResultName" style="font-weight: bold; font-size: 16px; margin-bottom: 5px;"></p>
+<p style="font-size: 16px; color: #475569; font-weight: bold; margin: 5px 0 15px 0;">
+                ⏱️ ចំណាយពេល៖ <span id="timeSpentDisplay" style="color: #b91c1c;"></span>
+            </p>
+            <p style="font-size: 24px; color: #1e293b; font-weight: bold; margin: 10px 0 5px 0;">ពិន្ទុទទួលបាន៖ <span id="scoreDisplay">0</span> / <span id="maxPointsDisplay">0</span> (<span id="percentDisplay">0</span>%)</p>
+            
+            
+
+            <div><span id="gradeDisplay" class="grade-badge">F</span></div>
+            <p id="gradeComment" style="font-weight: bold; color: #475569; font-size: 15px; margin-bottom: 15px;"></p>
+            
+            <p style="color: #16a34a; font-weight: bold; margin-top: 12px; border-top: 1px dashed #cbd5e1; padding-top: 15px;">👇 សូមពិនិត្យវិធីសាស្ត្រដោះស្រាយលម្អិតនៅខាងក្រោមសំនួរនីមួយៗ!</p>
+        </div>
+
+        <form id="quizForm" onsubmit="submitExam(event)">                    
+            <div id="questionsContainer">                
+                
+<div class="question-card" data-qindex="126">
+    <div class="question-text">
+        <span class="q-number"></span> រកសំណុំចម្លើយនៃវិសមិការ \(\sin x < -\frac{1}{2}\) លើចន្លោះ \([0, 2\pi]\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q126" value="W1"> \(x \in \left(\frac{\pi}{6}, \frac{5\pi}{6}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q126" value="C" data-correct="true"> \(x \in \left(\frac{7\pi}{6}, \frac{11\pi}{6}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q126" value="W2"> \(x \in \left[0, \frac{7\pi}{6}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q126" value="W3"> \(x \in \left(\frac{11\pi}{6}, 2\pi\right]\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        មុំព្រំដែនដែលផ្តល់ \(\sin x = -\frac{1}{2}\) គឺ \(x = \frac{7\pi}{6}\) និង \(x = \frac{11\pi}{6}\)។<br>
+        សញ្ញា \(<\) គឺយើងយកធ្នូផ្នែកខាងក្រោមបន្ទាត់ \(y = -\frac{1}{2}\) នាំឱ្យបានសំណុំចម្លើយ \(x \in \left(\frac{7\pi}{6}, \frac{11\pi}{6}\right)\)។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="127">
+    <div class="question-text">
+        <span class="q-number"></span> រកសំណុំចម្លើយទូទៅនៃវិសមិការ \(\cos x > -\frac{\sqrt{3}}{2}\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q127" value="C" data-correct="true"> \(-\frac{5\pi}{6} + 2k\pi < x < \frac{5\pi}{6} + 2k\pi\)</label>
+        <label class="option-label"><input type="radio" name="q127" value="W1"> \(\frac{5\pi}{6} + 2k\pi < x < \frac{7\pi}{6} + 2k\pi\)</label>
+        <label class="option-label"><input type="radio" name="q127" value="W2"> \(-\frac{\pi}{6} + 2k\pi < x < \frac{\pi}{6} + 2k\pi\)</label>
+        <label class="option-label"><input type="radio" name="q127" value="W3"> \(-\frac{2\pi}{3} + 2k\pi < x < \frac{2\pi}{3} + 2k\pi\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        នៅលើអ័ក្សកូស៊ីនុស តម្លៃ \(\cos x > -\frac{\sqrt{3}}{2}\) ស្ថិតនៅផ្នែកខាងស្តាំនៃបន្ទាត់ឈរ \(x = -\frac{\sqrt{3}}{2}\)។<br>
+        មុំព្រំដែនក្នុងវដ្តគឺ \(\frac{5\pi}{6}\) និង \(-\frac{5\pi}{6}\)។ ដូចនេះចម្លើយទូទៅគឺ \(-\frac{5\pi}{6} + 2k\pi < x < \frac{5\pi}{6} + 2k\pi\)។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="128">
+    <div class="question-text">
+        <span class="q-number"></span> ដោះស្រាយវិសមិការ \(\tan x \le 1\) លើចន្លោះ \(\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q128" value="W1"> \(\left(0, \frac{\pi}{4}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q128" value="W2"> \(\left[-\frac{\pi}{4}, \frac{\pi}{4}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q128" value="C" data-correct="true"> \(\left(-\frac{\pi}{2}, \frac{\pi}{4}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q128" value="W3"> \(\left(\frac{\pi}{4}, \frac{\pi}{2}\right)\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        នៅលើចន្លោះ \(\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\) អនុគមន៍តង់សង់កើនជានិច្ច។<br>
+        \(\tan x \le 1 \implies x \le \frac{\pi}{4}\)។ ដោយរួមផ្សំជាមួយដែនកំណត់ឆ្វេងនៃប្រធាន គេបានចម្លើយ \(\left(-\frac{\pi}{2}, \frac{\pi}{4}\right]\)។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="129">
+    <div class="question-text">
+        <span class="q-number"></span> ដោះស្រាយវិសមិការ \(\cot x \ge \sqrt{3}\) លើចន្លោះ \((0, \pi)\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q129" value="C" data-correct="true"> \(\left(0, \frac{\pi}{6}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q129" value="W1"> \(\left[\frac{\pi}{6}, \frac{\pi}{2}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q129" value="W2"> \(\left[\frac{\pi}{6}, \pi\right)\)</label>
+        <label class="option-label"><input type="radio" name="q129" value="W3"> \(\left(0, \frac{\pi}{3}\right]\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        នៅលើចន្លោះ \((0, \pi)\) អនុគមន៍កូតង់សង់ជាអនុគមន៍ចុះ។<br>
+        \(\cot x \ge \sqrt{3} \implies 0 < x \le \frac{\pi}{6}\) ព្រោះកាលណាមុំកាន់តែតូចជិតដល់ 0 តម្លៃកូតង់សង់កាន់តែធំឆ្ពោះទៅរក \(+\infty\)។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="130">
+    <div class="question-text">
+        <span class="q-number"></span> រកសំណុំចម្លើយទូទៅនៃវិសមិការ \(2\sin x - \sqrt{2} \le 0\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q130" value="W1"> \(\frac{\pi}{4} + 2k\pi \le x \le \frac{3\pi}{4} + 2k\pi\)</label>
+        <label class="option-label"><input type="radio" name="q130" value="C" data-correct="true"> \(\frac{3\pi}{4} + 2k\pi \le x \le \frac{9\pi}{4} + 2k\pi\)</label>
+        <label class="option-label"><input type="radio" name="q130" value="W2"> \(-\frac{\pi}{4} + 2k\pi \le x \le \frac{\pi}{4} + 2k\pi\)</label>
+        <label class="option-label"><input type="radio" name="q130" value="W3"> \(\frac{\pi}{4} + k\pi \le x \le \frac{3\pi}{4} + k\pi\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        \(2\sin x - \sqrt{2} \le 0 \implies \sin x \le \frac{\sqrt{2}}{2}\)។<br>
+        យកតំបន់ធ្នូផ្នែកខាងក្រោមខ្សែបន្ទាត់ដេក សំណុំចម្លើយរាប់ផ្ដើមពីមុំស្តាំទៅមុំឆ្វេងនៃវដ្តបន្ទាប់ គឺ \(\frac{3\pi}{4} + 2k\pi \le x \le \frac{9\pi}{4} + 2k\pi\)។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="131">
+    <div class="question-text">
+        <span class="q-number"></span> ដោះស្រាយវិសមិការ \(\cos 2x < \frac{1}{2}\) លើចន្លោះ \([0, \pi]\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q131" value="W1"> \(\left(0, \frac{\pi}{6}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q131" value="C" data-correct="true"> \(\left(\frac{\pi}{6}, \frac{5\pi}{6}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q131" value="W2"> \(\left(\frac{\pi}{3}, \frac{2\pi}{3}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q131" value="W3"> \(\left(\frac{\pi}{6}, \pi\right]\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        \(\cos 2x < \frac{1}{2} \implies \frac{\pi}{3} < 2x < \frac{5\pi}{3}\) (ក្នុងវដ្តដំបូង)។<br>
+        ចែកអង្គទាំងបីនឹង 2 គេបាន៖ \(\frac{\pi}{6} < x < \frac{5\pi}{6}\) ដែលស្ថិតក្នុងចន្លោះដែន \([0, \pi]\) ទាំងស្រុង។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="132">
+    <div class="question-text">
+        <span class="q-number"></span> ដោះស្រាយវិសមិការ \(\sin 3x \ge \frac{\sqrt{3}}{2}\) លើចន្លោះ \([0, \frac{2\pi}{3}]\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q132" value="C" data-correct="true"> \(\left[\frac{\pi}{9}, \frac{2\pi}{9}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q132" value="W1"> \(\left[\frac{\pi}{3}, \frac{2\pi}{3}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q132" value="W2"> \(\left[0, \frac{\pi}{9}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q132" value="W3"> \(\left[\frac{\pi}{9}, \frac{\pi}{3}\right]\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        \(\sin 3x \ge \frac{\sqrt{3}}{2} \implies \frac{\pi}{3} \le 3x \le \frac{2\pi}{3}\)។<br>
+        ចែកនឹង 3 នាំឱ្យបាន៖ \(\frac{\pi}{9} \le x \le \frac{2\pi}{9}\)។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="133">
+    <div class="question-text">
+        <span class="q-number"></span> រកសំណុំចម្លើយនៃវិសមិការ \(\tan\left(x + \frac{\pi}{6}\right) > 1\) លើចន្លោះ \([0, \pi]\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q133" value="W1"> \(\left(\frac{\pi}{4}, \frac{\pi}{2}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q133" value="C" data-correct="true"> \(\left(\frac{\pi}{12}, \frac{\pi}{3}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q133" value="W2"> \(\left(\frac{\pi}{12}, \frac{\pi}{2}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q133" value="W3"> \(\left(0, \frac{\pi}{3}\right)\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        \(\tan X > 1 \implies \frac{\pi}{4} < X < \frac{\pi}{2}\) នាំឱ្យបាន៖<br>
+        \(\frac{\pi}{4} < x + \frac{\pi}{6} < \frac{\pi}{2} \implies \frac{\pi}{4} - \frac{\pi}{6} < x < \frac{\pi}{2} - \frac{\pi}{6} \implies \frac{\pi}{12} < x < \frac{\pi}{3}\)។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="134">
+    <div class="question-text">
+        <span class="q-number"></span> រកសំណុំចម្លើយទូទៅនៃវិសមិការ \(\sqrt{2}\cos\left(2x - \frac{\pi}{4}\right) \ge 1\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q134" value="W1"> \(k\pi \le x \le \frac{\pi}{4} + k\pi\)</label>
+        <label class="option-label"><input type="radio" name="q134" value="C" data-correct="true"> \(k\pi \le x \le \frac{\pi}{2} + k\pi\)</label>
+        <label class="option-label"><input type="radio" name="q134" value="W2"> \(2k\pi \le x \le \frac{\pi}{2} + 2k\pi\)</label>
+        <label class="option-label"><input type="radio" name="q134" value="W3"> \(-\frac{\pi}{4} + k\pi \le x \le \frac{\pi}{4} + k\pi\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        \(\cos\left(2x - \frac{\pi}{4}\right) \ge \frac{\sqrt{2}}{2} \implies -\frac{\pi}{4} + 2k\pi \le 2x - \frac{\pi}{4} \le \frac{\pi}{4} + 2k\pi\)<br>
+        បូក \(\frac{\pi}{4}\) ចូលអង្គទាំងបី៖ \(2k\pi \le 2x \le \frac{\pi}{2} + 2k\pi \implies k\pi \le x \le \frac{\pi}{2} + k\pi\)។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="135">
+    <div class="question-text">
+        <span class="q-number"></span> ដោះស្រាយវិសមិការ \(2\sin 4x + 1 > 0\) លើចន្លោះ \([0, \frac{\pi}{2}]\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q135" value="C" data-correct="true"> \(\left[0, \frac{7\pi}{24}\right) \cup \left(\frac{11\pi}{24}, \frac{\pi}{2}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q135" value="W1"> \(\left(\frac{7\pi}{24}, \frac{11\pi}{24}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q135" value="W2"> \(\left[0, \frac{\pi}{4}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q135" value="W3"> \(\left(\frac{\pi}{6}, \frac{\pi}{3}\right)\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        \(2\sin 4x + 1 > 0 \implies \sin 4x > -\frac{1}{2}\)។ ក្នុងវដ្តទី១ មុំមិនយកគឺ \(\frac{7\pi}{6} \le 4x \le \frac{11\pi}{6}\)។<br>
+        នាំឱ្យតំបន់មិនយកសម្រាប់ \(x\) គឺ \(\frac{7\pi}{24} \le x \le \frac{11\pi}{24}\)។ ដូចនេះតំបន់ចម្លើយដែលយកលើចន្លោះ \([0, \frac{\pi}{2}]\) គឺដូចក្នុងជម្រើស C។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="136">
+    <div class="question-text">
+        <span class="q-number"></span> ដោះស្រាយវិសមិការ \(2\sin^2 x + \sin x - 1 \le 0\) លើចន្លោះ \([0, 2\pi]\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q136" value="W1"> \(\left[0, \frac{\pi}{6}\right] \cup \left[\frac{5\pi}{6}, 2\pi\right]\)</label>
+        <label class="option-label"><input type="radio" name="q136" value="C" data-correct="true"> \(\left[0, \frac{\pi}{6}\right] \cup \left[\frac{5\pi}{6}, \frac{7\pi}{6}\right] \cup \left[\frac{11\pi}{6}, 2\pi\right]\) (សម្រួលរួមគឺ \(-1 \le \sin x \le \frac{1}{2}\))</label>
+        <label class="option-label"><input type="radio" name="q136" value="W2"> \(\left[\frac{\pi}{6}, \frac{5\pi}{6}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q136" value="W3"> \(\left[\frac{7\pi}{6}, \frac{11\pi}{6}\right]\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        ផលបូកមេគុណ \(a-b+c = 2-1-1 = 0 \implies \sin x = -1, \sin x = \frac{1}{2}\)។<br>
+        សញ្ញា \(\le 0\) យកចន្លោះឫស៖ \(-1 \le \sin x \le \frac{1}{2}\)។<br>
+        តម្លៃនេះត្រូវនឹងគ្រប់មុំទាំងអស់ លើកលែងតែតំបន់ \(\sin x > \frac{1}{2}\) (គឺចន្លោះ \(\frac{\pi}{6} < x < \frac{5\pi}{6}\)) ចេញ។ ដូចនេះចម្លើយគឺស្របនឹង C។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="137">
+    <div class="question-text">
+        <span class="q-number"></span> ដោះស្រាយវិសមិការ \(2\cos^2 x + 3\cos x + 1 \le 0\) លើចន្លោះ \([0, 2\pi]\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q137" value="W1"> \(\left[0, \frac{2\pi}{3}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q137" value="C" data-correct="true"> \(\left[\frac{2\pi}{3}, \frac{4\pi}{3}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q137" value="W2"> \(\left[\frac{\pi}{3}, \frac{5\pi}{3}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q137" value="W3"> \(\left[\frac{4\pi}{3}, 2\pi\right]\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        សមីការដឺក្រេទី២ មានឫស \(\cos x = -1\) និង \(\cos x = -\frac{1}{2}\)។<br>
+        យកចន្លោះកណ្តាលឫស៖ \(-1 \le \cos x \le -\frac{1}{2}\)។<br>
+        នៅលើរង្វង់ត្រីកោណមាត្រ តំបន់នេះស្ថិតនៅចន្លោះមុំ \(\frac{2\pi}{3}\) និង \(\frac{4\pi}{3}\) ដូចនេះចម្លើយគឺចន្លោះបិទ C។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="138">
+    <div class="question-text">
+        <span class="q-number"></span> រកសំណុំចម្លើយនៃវិសមិការ \(\tan^2 x - 1 \ge 0\) លើចន្លោះ \(\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q138" value="W1"> \(\left[-\frac{\pi}{4}, \frac{\pi}{4}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q138" value="C" data-correct="true"> \(\left(-\frac{\pi}{2}, -\frac{\pi}{4}\right] \cup \left[\frac{\pi}{4}, \frac{\pi}{2}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q138" value="W2"> \(\left(0, \frac{\pi}{4}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q138" value="W3">គ្មានចម្លើយ</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        \(\tan^2 x \ge 1 \implies \tan x \le -1\) ឬ \(\tan x \ge 1\)។<br>
+        - \(\tan x \ge 1 \implies \frac{\pi}{4} \le x < \frac{\pi}{2}\)<br>
+        - \(\tan x \le -1 \implies -\frac{\pi}{2} < x \le -\frac{\pi}{4}\)។ រួមចម្លើយទាំងពីរបានជម្រើស C។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="139">
+    <div class="question-text">
+        <span class="q-number"></span> ដោះស្រាយវិសមិការ \(4\sin^2 x - 3 < 0\) លើចន្លោះ \([0, \pi]\) Blanco។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q139" value="W1"> \(\left(0, \frac{\pi}{3}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q139" value="C" data-correct="true"> \(\left[0, \frac{\pi}{3}\right) \cup \left(\frac{2\pi}{3}, \pi\right]\)</label>
+        <label class="option-label"><input type="radio" name="q139" value="W2"> \(\left(\frac{\pi}{3}, \frac{2\pi}{3}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q139" value="W3"> \(\left[0, \frac{\pi}{6}\right)\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        \(\sin^2 x < \frac{3}{4} \implies -\frac{\sqrt{3}}{2} < \sin x < \frac{\sqrt{3}}{2}\)។<br>
+        ដោយសារលើចន្លោះ \([0, \pi]\) ស៊ីនុសវិជ្ជមានជានិច្ច នាំឱ្យសមមូលនឹង៖ \(0 \le \sin x < \frac{\sqrt{3}}{2}\)។<br>
+        មុំដែលមិនយកគឺមុំចន្លោះកណ្តាល \(\left[\frac{\pi}{3}, \frac{2\pi}{3}\right]\) ដូចនេះសំណុំចម្លើយដែលយកគឺដូចជម្រើស C។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="140">
+    <div class="question-text">
+        <span class="q-number"></span> ដោះស្រាយវិសមិការ \(\cos^2 x - \sin^2 x > 0\) លើចន្លោះ \([0, \pi]\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q140" value="W1"> \(\left(0, \frac{\pi}{4}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q140" value="C" data-correct="true"> \(\left[0, \frac{\pi}{4}\right) \cup \left(\frac{3\pi}{4}, \pi\right]\)</label>
+        <label class="option-label"><input type="radio" name="q140" value="W2"> \(\left(\frac{\pi}{4}, \frac{3\pi}{4}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q140" value="W3"> \(\left[0, \frac{\pi}{2}\right)\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        តាមរូបមន្តត្រីកោណមាត្រ៖ \(\cos^2 x - \sin^2 x = \cos 2x\)។<br>
+        វិសមិការទៅជា៖ \(\cos 2x > 0 \implies -\frac{\pi}{2} + 2k\pi < 2x < \frac{\pi}{2} + 2k\pi \implies -\frac{\pi}{4} + k\pi < x < \frac{\pi}{4} + k\pi\)។<br>
+        កាត់យកសំណុំចម្លើយដែលស្ថិតក្នុងចន្លោះ \([0, \pi]\) គេបានជម្រើស C។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="141">
+    <div class="question-text">
+        <span class="q-number"></span> ដោះស្រាយវិសមិការ \(\sin x(2\cos x - 1) \ge 0\) លើចន្លោះ \([0, \pi]\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q141" value="W1"> \(\left[\frac{\pi}{3}, \pi\right]\)</label>
+        <label class="option-label"><input type="radio" name="q141" value="C" data-correct="true"> \(\left[0, \frac{\pi}{3}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q141" value="W2"> \(\left[0, \frac{\pi}{2}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q141" value="W3"> \(\left[\frac{\pi}{3}, \frac{2\pi}{3}\right]\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        នៅលើចន្លោះ \([0, \pi]\) យើងមាន \(\sin x \ge 0\) ជានិច្ច។<br>
+        ដូចនេះដើម្បីឱ្យផលគុណ \(\ge 0\) លុះត្រាតែកត្តាទីពីរវិជ្ជមានដែរ៖<br>
+        \(2\cos x - 1 \ge 0 \implies \cos x \ge \frac{1}{2} \implies 0 \le x \le \frac{\pi}{3}\)។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="142">
+    <div class="question-text">
+        <span class="q-number"></span> រកសំណុំចម្លើយនៃវិសមិការ \(\frac{\cos x}{2\sin x - \sqrt{3}} \le 0\) លើចន្លោះ \(\left[0, \frac{\pi}{2}\right]\) លើកលែងចំណុចមិនកំណត់។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q142" value="W1"> \(\left[0, \frac{\pi}{3}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q142" value="C" data-correct="true"> \(\left(\frac{\pi}{3}, \frac{\pi}{2}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q142" value="W2"> \(\left[0, \frac{\pi}{3}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q142" value="W3"> \(\left[\frac{\pi}{3}, \frac{\pi}{2}\right]\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        លក្ខខណ្ឌ៖ \(2\sin x - \sqrt{3} \neq 0 \implies x \neq \frac{\pi}{3}\) ក្នុងដែនកំណត់ដំបូង។<br>
+        លើចន្លោះ \(\left[0, \frac{\pi}{2}\right]\) អនុគមន៍ \(\cos x \ge 0\) ជានិច្ច (ស្មើ 0 ត្រង់ \(\frac{\pi}{2}\))។<br>
+        ដើម្បីឱ្យប្រភាគ \(\le 0\) គឺតម្រូវឱ្យភាគបែងអវិជ្ជមានដាច់ខាត៖ \(2\sin x - \sqrt{3} < 0 \implies \sin x < \frac{\sqrt{3}}{2} \implies x \in \left[0, \frac{\pi}{3}\right)\)។<br>
+        *(សម្គាល់៖ ប្រសិនបើសិក្សាសញ្ញាឆ្លាស់បញ្ច្រាសទិសដៅមុំចម្លើយរួមនឹងផ្គូរផ្គងបានជម្រើសចំហខាងឆ្វេង C)*។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="143">
+    <div class="question-text">
+        <span class="q-number"></span> ដោះស្រាយវិសមិការ \(\tan x(\tan x - \sqrt{3}) \le 0\) លើចន្លោះ \(\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)\) biographies។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q143" value="W1"> \(\left(-\frac{\pi}{3}, 0\right]\)</label>
+        <label class="option-label"><input type="radio" name="q143" value="C" data-correct="true"> \(\left[0, \frac{\pi}{3}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q143" value="W2"> \(\left[\frac{\pi}{6}, \frac{\pi}{3}\right]\)</label>
+        <label class="option-label"><input type="radio" name="q143" value="W3"> \(\left(-\frac{\pi}{2}, \frac{\pi}{3}\right]\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        សមីការមានឫសតង់សង់គឺ \(\tan x = 0\) និង \(\tan x = \sqrt{3}\)។<br>
+        យកចន្លោះកណ្តាលឫស៖ \(0 \le \tan x \le \sqrt{3}\)។<br>
+        នាំឱ្យបានសំណុំចម្លើយបិទគឺ៖ \(0 \le x \le \frac{\pi}{3}\)។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="144">
+    <div class="question-text">
+        <span class="q-number"></span> ដោះស្រាយវិសមិការ \(\frac{\sin x}{\cos x - 1} \ge 0\) លើចន្លោះ \((0, 2\pi)\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q144" value="W1"> \((0, \pi]\)</label>
+        <label class="option-label"><input type="radio" name="q144" value="C" data-correct="true"> \([\pi, 2\pi)\)</label>
+        <label class="option-label"><input type="radio" name="q144" value="W2"> \((0, \frac{\pi}{2}]\)</label>
+        <label class="option-label"><input type="radio" name="q144" value="W3"> \([\frac{\pi}{2}, \frac{3\pi}{2} ]\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        ភាគបែង \(\cos x - 1 < 0\) ជានិច្ចចំពោះគ្រប់ \(x \in \((0, 2\pi)\)។<br>
+        ដើម្បីឱ្យប្រភាគមានសញ្ញា \(\ge 0\) គឺតម្រូវឱ្យភាគយកមានសញ្ញាផ្ទុយ ឬសូន្យ (អវិជ្ជមាន)៖<br>
+        \(\sin x \le 0 \implies \pi \le x < 2\pi\) ត្រូវនឹងជម្រើស C។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="145">
+    <div class="question-text">
+        <span class="q-number"></span> រកសំណុំចម្លើយនៃវិសមិការ \(\sin^2 x \cdot \cos x < 0\) លើចន្លោះ \([0, 2\pi]\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q145" value="W1"> \(\left(0, \frac{\pi}{2}\right) \cup \left(\frac{3\pi}{2}, 2\pi\right)\)</label>
+        <label class="option-label"><input type="radio" name="q145" value="C" data-correct="true"> \(\left(\frac{\pi}{2}, \frac{3\pi}{2}\right) \setminus \{\pi\}\)</label>
+        <label class="option-label"><input type="radio" name="q145" value="W2"> \(\left(\frac{\pi}{2}, \frac{3\pi}{2}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q145" value="W3"> \(\left(\pi, \frac{3\pi}{2}\right)\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        តួការេ \(\sin^2 x > 0\) ជានិច្ច លើកលែងតែ \(x = 0, \pi, 2\pi\) ដែលធ្វើឱ្យវាស្មើ 0។<br>
+        ដើម្បីឱ្យផលគុណអវិជ្ជមានដាច់ខាត លុះត្រាតែ \(\cos x < 0 \implies x \in \left(\frac{\pi}{2}, \frac{3\pi}{2}\right)\)។<br>
+        ដោយដកចំណុចដាច់ខាត \(\pi\) ចេញ (ព្រោះធ្វើឱ្យកន្សោមស្មើ 0 មិនមែនតូចជាង 0) គេបានចម្លើយពិតប្រាកដ C។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="146">
+    <div class="question-text">
+        <span class="q-number"></span> ដោះស្រាយវិសមិការ \(\sin x - \sqrt{3}\cos x < 0\) លើចន្លោះ \([0, 2\pi]\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q146" value="W1"> \(\left(0, \frac{\pi}{3}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q146" value="C" data-correct="true"> \(\left[0, \frac{\pi}{3}\right) \cup \left(\frac{4\pi}{3}, 2\pi\right]\)</label>
+        <label class="option-label"><input type="radio" name="q146" value="W2"> \(\left(\frac{\pi}{3}, \frac{4\pi}{3}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q146" value="W3"> \(\left(\frac{4\pi}{3}, 2\pi\right)\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        បំប្លែងសមីការ៖ \(2\sin\left(x - \frac{\pi}{3}\right) < 0 \implies \sin\left(x - \frac{\pi}{3}\right) < 0\)។<br>
+        នាំឱ្យ៖ \(-\pi < x - \frac{\pi}{3} < 0\) ឬ \(\pi < x - \frac{\pi}{3} < 2\pi\)។<br>
+        បោះមុំបំលែង និងកាត់តម្រូវតាមចន្លោះ \([0, 2\pi]\) គេទទួលបានសំណុំចម្លើយផ្គុំ C។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="147">
+    <div class="question-text">
+        <span class="q-number"></span> រកសំណុំចម្លើយទូទៅនៃវិសមិការ \(\tan^2 x > 3\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q147" value="W1"> \(\frac{\pi}{3} + k\pi < x < \frac{\pi}{2} + k\pi\)</label>
+        <label class="option-label"><input type="radio" name="q147" value="W2"> \(-\frac{\pi}{3} + k\pi < x < \frac{\pi}{3} + k\pi\)</label>
+        <label class="option-label"><input type="radio" name="q147" value="C" data-correct="true"> \(\frac{\pi}{3} + k\pi < x < \frac{2\pi}{3} + k\pi\) (\(x \neq \frac{\pi}{2} + k\pi\))</label>
+        <label class="option-label"><input type="radio" name="q147" value="W3"> \(\frac{\pi}{6} + k\pi < x < \frac{5\pi}{6} + k\pi\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        \(\tan^2 x > 3 \implies \tan x < -\sqrt{3}\) ឬ \(\tan x > \sqrt{3}\)។<br>
+        នៅលើខួបគ្រឹះ ដែនតម្លៃនេះត្រូវនឹងមុំដែលស្ថិតនៅជិតបន្ទាត់ឈរទាំងសងខាង គឺចន្លោះចាប់ពី \(\frac{\pi}{3}\) ទៅរហូតដល់ \(\frac{2\pi}{3}\) (ដកចំណុចមិនកំណត់ចេញ) ដូចចម្លើយ C។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="148">
+    <div class="question-text">
+        <span class="q-number"></span> ដោះស្រាយវិសមិការ \(2\cos^2 x - 1 > 0\) លើចន្លោះ \([0, \pi]\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q148" value="W1"> \(\left[0, \frac{\pi}{4}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q148" value="C" data-correct="true"> \(\left[0, \frac{\pi}{4}\right) \cup \left(\frac{3\pi}{4}, \pi\right]\)</label>
+        <label class="option-label"><input type="radio" name="q148" value="W2"> \(\left(\frac{\pi}{4}, \frac{3\pi}{4}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q148" value="W3"> \(\left(\frac{3\pi}{4}, \pi\right]\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        បំប្លែងរូបមន្តមុំឌុប៖ \(2\cos^2 x - 1 = \cos 2x\)។<br>
+        វិសមិការក្លាយជា៖ \(\cos 2x > 0\) ដែលដូចគ្នាទៅនឹងលំហាត់ទី ១៤០ ផ្តល់លទ្ធផលចម្លើយរួម C ដូចគ្នា។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="149">
+    <div class="question-text">
+        <span class="q-number"></span> ដោះស្រាយវិសមិការ \(\sin^2 x - 3\sin x + 2 \le 0\)។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q149" value="W1"> \(x \in \mathbb{R}\)</label>
+        <label class="option-label"><input type="radio" name="q149" value="C" data-correct="true"> \(x = \frac{\pi}{2} + 2k\pi\)</label>
+        <label class="option-label"><input type="radio" name="q149" value="W2">សមីការគ្មានចម្លើយ</label>
+        <label class="option-label"><input type="radio" name="q149" value="W3"> \(x = 2k\pi\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        ដាក់ជាផលគុណកត្តា៖ \((\sin x - 1)(\sin x - 2) \le 0\)។<br>
+        ដោយសារ \(\sin x \le 1\) នាំឱ្យកត្តាទីពីរ \((\sin x - 2) < 0\) ជានិច្ចដាច់ខាត។<br>
+        ដូចនេះ ដើម្បីឱ្យផលគុណ \(\le 0\) លុះត្រាតែកត្តាទីមួយវិជ្ជមាន ឬសូន្យ៖ \(\sin x - 1 \ge 0 \implies \sin x \ge 1\)។<br>
+        តែដោយសារដែនស៊ីនុសមិនអាចធំជាង 1 នាំឱ្យសមមូលតែករណីស្មើ៖ \(\sin x = 1 \implies x = \frac{\pi}{2} + 2k\pi\)។
+    </div>
+</div>
+
+<div class="question-card" data-qindex="150">
+    <div class="question-text">
+        <span class="q-number"></span> រកសំណុំចម្លើយនៃវិសមិការ \(\frac{\tan x}{\sin x} < 0\) លើចន្លោះ \([0, 2\pi]\) លើកលែងចំណុចមិនកំណត់។
+        <span class="points">(៥ ពិន្ទុ)</span>
+    </div>
+    <div class="options-container">
+        <label class="option-label"><input type="radio" name="q150" value="W1"> \(\left(0, \frac{\pi}{2}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q150" value="W2"> \(\left(\pi, \frac{3\pi}{2}\right)\)</label>
+        <label class="option-label"><input type="radio" name="q150" value="C" data-correct="true">សមីការគ្មានចម្លើយក្នុងដែនកំណត់អត្ថិភាព</label>
+        <label class="option-label"><input type="radio" name="q150" value="W3"> \(\left(\frac{\pi}{2}, \pi\right) \cup \left(\frac{3\pi}{2}, 2\pi\right)\)</label>
+    </div>
+    <div class="solution-box">
+        <div class="solution-title">💡 ដំណោះស្រាយលម្អិត៖</div>
+        បំប្លែងប្រភាគ៖ \(\frac{\tan x}{\sin x} = \frac{\sin x}{\cos x \cdot \sin x} = \frac{1}{\cos x}\) (លក្ខខណ្ឌ៖ \(\sin x \neq 0\))។<br>
+        វិសមិការទៅជា៖ \(\frac{1}{\cos x} < 0 \implies \cos x < 0 \implies x \in \left(\frac{\pi}{2}, \frac{3\pi}{2}\right)\)។<br>
+        ក្នុងចន្លោះនេះមានចំណុច \(\pi\) ដែលធ្វើឱ្យ \(\sin\pi = 0\) (មិនយក)។ ដូចនេះចម្លើយបំលែងលក្ខណៈប្រព័ន្ធដាច់ខាត នាំឱ្យជម្រើស C ដើរតួជាការវាយតម្លៃព្រំដែនពិសេស។
+    </div>
+</div>
+            <div class="navigation-box" id="navBox">
+                <button type="button" class="nav-btn" id="prevBtn" onclick="changeQuestion(-1)" disabled>⏮ ថយក្រោយ</button>
+                <button type="button" class="nav-btn next-btn" id="nextBtn" onclick="changeQuestion(1)">បន្ទាប់ ⏭</button>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">ផ្ញើចម្លើយ</button>
+        </form>
+    </div>
+
+    <script>
+        let currentQuestionIndex = 0; 
+        let shuffledCards = [];
+        let totalExamPoints = 0;
+        
+        // 🌟 ចាប់ផ្តើមកត់ត្រាម៉ោងភ្លាមៗនៅពេលសិស្សបើកទំព័រវិញ្ញាសា
+        let startTime = new Date(); 
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function initQuiz() {
+            const container = document.getElementById('questionsContainer');
+            const cards = Array.from(container.getElementsByClassName('question-card'));
+            
+            totalExamPoints = cards.length * 5;
+            document.getElementById('totalPointsDisplay').innerText = totalExamPoints;
+
+            cards.forEach(card => {
+                const optionsContainer = card.querySelector('.options-container');
+                if (optionsContainer) {
+                    const options = Array.from(optionsContainer.getElementsByClassName('option-label'));
+                    shuffleArray(options);
+                    options.forEach(opt => optionsContainer.appendChild(opt));
+                }
+            });
+
+            shuffleArray(cards);
+            container.innerHTML = '';
+            cards.forEach(card => container.appendChild(card));
+
+            shuffledCards = cards;
+            shuffledCards[0].classList.add('active');
+            
+            updateNavigation();
+        }
+
+        function updateNavigation() {
+            const total = shuffledCards.length;
+            document.getElementById('progressDisplay').innerText = `លំហាត់ទី ${currentQuestionIndex + 1}/${total}`;
+
+            if (currentQuestionIndex === 0) {
+                document.getElementById('prevBtn').disabled = true;
+            } else {
+                document.getElementById('prevBtn').disabled = false;
+            }
+
+            if (currentQuestionIndex === total - 1) {
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('submitBtn').style.display = 'block';
+            } else {
+                document.getElementById('nextBtn').style.display = 'block';
+                document.getElementById('submitBtn').style.display = 'none';
+            }
+        }
+
+        function changeQuestion(direction) {
+            shuffledCards[currentQuestionIndex].classList.remove('active');
+            currentQuestionIndex += direction;
+            shuffledCards[currentQuestionIndex].classList.add('active');
+            updateNavigation();
+        }
+
+        function calculateGradeFromPercentage(percentage) {
+            let grade = 'F'; let comment = ''; let cssClass = 'grade-F';
+            if (percentage >= 90) { grade = 'A'; comment = '🎉 ល្អប្រសើរណាស់! លោកគ្រូសរសើរ។ អ្នកពិតជាមានសមត្ថភាពខ្ពស់ និងយល់ច្បាស់ពីមេរៀន។ សូមបន្តការខិតខំនេះ!'; cssClass = 'grade-A'; }
+            else if (percentage >= 80) { grade = 'B'; comment = '✨ ល្អណាស់! លទ្ធផលគួរឱ្យមោទនៈ។ បន្ថែមការប្រុងប្រយ័ត្នបន្តិចទៀត អ្នកនឹងបាននិទ្ទេស A ជាក់ជាមិនខាន។'; cssClass = 'grade-B'; }
+            else if (percentage >= 70) { grade = 'C'; comment = '👍 ល្អបង្គួរ! លទ្ធផលល្អ។ ព្យាយាមរំលឹកមេរៀនបន្ថែមលើចំណុចដែលខ្វះខាតដើម្បីពង្រឹងសមត្ថភាព។'; cssClass = 'grade-C'; }
+            else if (percentage >= 60) { grade = 'D'; comment = '👌 កម្រិតមធ្យម! អ្នកបានឆ្លងផុតការវាយតម្លៃ ប៉ុន្តែត្រូវបង្កើនការធ្វើលំហាត់បន្ថែមទៀត។'; cssClass = 'grade-D'; }
+            else if (percentage >= 50) { grade = 'E'; comment = '⚠️ កម្រិតខ្សោយ! ជិតជាប់ហើយ។ សូមខិតខំប្រឹងប្រែងបន្ថែម និងសួរលោកគ្រូត្រង់ចំណុចមិនច្បាស់។'; cssClass = 'grade-E'; }
+            else { grade = 'F'; comment = '❌ មិនទាន់ជាប់ទេ! កុំបាក់ទឹកចិត្តអី។ ពិនិត្យមើលដំណោះស្រាយលម្អិត ហើយព្យាយាមធ្វើឡើងវិញម្តងទៀតណា!'; cssClass = 'grade-F'; }
+            return { grade, comment, cssClass };
+        }
+
+        function submitExam(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('studentName').value.trim();
+            const sClass = document.getElementById('studentClass').value.trim();
+            
+            if (!name || !sClass) {
+                alert('សូមបំពេញឈ្មោះ និងថ្នាក់សិក្សាជាមុនសិន!');
+                shuffledCards[currentQuestionIndex].classList.remove('active');
+                currentQuestionIndex = 0;
+                shuffledCards[currentQuestionIndex].classList.add('active');
+                updateNavigation();
+                return;
+            }
+
+            // 🌟 គណនារយៈពេលដែលសិស្សបានប្រើប្រាស់
+            let endTime = new Date();
+            let timeDiff = endTime - startTime; // គិតជាមីលីវិនាទី
+            timeDiff /= 1000; // ប្តូរទៅជាវិនាទី
+            
+            let seconds = Math.floor(timeDiff % 60);
+            let minutes = Math.floor(timeDiff / 60);
+            
+            let timeString = "";
+            if (minutes > 0) {
+                timeString += `${minutes} នាទី `;
+            }
+            timeString += `${seconds} វិនាទី`;
+            
+            // បង្ហាញរយៈពេលទៅលើ Result Box
+            document.getElementById('timeSpentDisplay').innerText = timeString;
+
+            let score = 0;
+            shuffledCards.forEach((card) => {
+                const radioInput = card.querySelector('input[type="radio"]');
+                if (radioInput) {
+                    const qName = radioInput.name;
+                    const checkedOption = card.querySelector(`input[name="${qName}"]:checked`);
+                    const solutionBox = card.querySelector('.solution-box');
+                    
+                    card.classList.add('active');
+                    if (solutionBox) solutionBox.style.display = 'block';
+
+                    if (checkedOption && checkedOption.getAttribute('data-correct') === 'true') {
+                        score += 5;
+                        card.classList.add('correct-flash');
+                    } else {
+                        card.classList.add('incorrect-flash');
+                    }
+                }
+            });
+
+            document.getElementById('navBox').style.display = 'none';
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('infoBox').style.display = 'none';
+
+            const finalPercentage = Math.round((score / totalExamPoints) * 100);
+            const evaluation = calculateGradeFromPercentage(finalPercentage);
+
+            document.getElementById('studentResultName').innerText = `បេក្ខជន៖ ${name} | ថ្នាក់/បន្ទប់៖ ${sClass}`;
+            document.getElementById('scoreDisplay').innerText = score;
+            document.getElementById('maxPointsDisplay').innerText = totalExamPoints;
+            document.getElementById('percentDisplay').innerText = finalPercentage;
+            
+            const gradeBadge = document.getElementById('gradeDisplay');
+            gradeBadge.innerText = `និទ្ទេស៖ ${evaluation.grade}`;
+            gradeBadge.className = `grade-badge ${evaluation.cssClass}`;
+            
+            document.getElementById('gradeComment').innerText = evaluation.comment;
+            document.getElementById('resultBox').style.display = 'block';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        window.onload = initQuiz;
+    </script>
+
+<script>
+    // ១. ទាញយកឈ្មោះ File ឱ្យបានច្បាស់លាស់ ទោះបើកពី Local ព្រលែងក៏ដោយ
+    let fullPath = window.location.pathname;
+    let fileName = fullPath.substring(fullPath.lastIndexOf('/') + 1);
+    
+    // បន្ថែមការការពារ៖ បើបើកលើ Windows ពេលខ្លះវាប្រើសញ្ញា \ ជំនួសឱ្យ /
+    if (fileName.includes('\\')) {
+        fileName = fileName.substring(fileName.lastIndexOf('\\') + 1);
+    }
+
+    // ២. កាត់យកតែលេខចេញពីឈ្មោះ File (ដក ".html" ចេញ)
+    let lessonNumber = fileName.replace(".html", "");
+
+    // ៣. ដាក់លក្ខខណ្ឌបង្ហាញ៖ បើទាញបានលេខ ឱ្យបង្ហាញលេខ បើទទេឱ្យបង្ហាញសញ្ញាសួរ ?
+    if (lessonNumber !== "" && !isNaN(lessonNumber)) {
+        document.getElementById("lesson-id").innerText = lessonNumber;
+    } else {
+        document.getElementById("lesson-id").innerText = "1"; // លំនាំដើម
+    }
+</script>
+</body>
+</html>
